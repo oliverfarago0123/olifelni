@@ -70,8 +70,11 @@ export function LeadForm({
           <input name="name" required autoComplete="name" className={field} />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-[13px] font-semibold text-ink-soft">Telefonszám</span>
-          <input name="phone" type="tel" autoComplete="tel" inputMode="tel" className={field} />
+          <span className="mb-1.5 block text-[13px] font-semibold text-ink-soft">Telefonszám *</span>
+          <input
+            name="phone" type="tel" required maxLength={40}
+            autoComplete="tel" inputMode="tel" className={field}
+          />
         </label>
       </div>
 
@@ -95,10 +98,6 @@ export function LeadForm({
           {state.error}
         </p>
       )}
-
-      <p className="text-[13px] text-ink-soft">
-        Telefonszám vagy e-mail cím közül legalább az egyiket add meg.
-      </p>
 
       <SubmitButton />
     </form>
