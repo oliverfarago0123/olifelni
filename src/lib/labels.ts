@@ -22,7 +22,7 @@ export const BOLT_PATTERNS = [
   "5x110", "5x112", "5x114,3", "5x115", "5x120", "5x130",
 ] as const;
 
-export const DIAMETERS = [13, 14, 15, 16, 17, 18, 19, 20, 21, 22] as const;
+export const DIAMETERS = [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] as const;
 
 export const CAR_MAKES = [
   "Alfa Romeo", "Audi", "Bentley", "BMW", "Citroen", "Cupra", "DS", "Fiat", "Ford", "Honda",
