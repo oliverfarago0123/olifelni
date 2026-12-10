@@ -150,6 +150,16 @@ revealing any secret. A healthy production response looks like:
 | Pages load but no photos | `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` missing, or the `listings` bucket is not public |
 | `leadEmail: "off (admin only)"` | Expected unless you did section 3 — enquiries still arrive, just without an e-mail |
 
+### Preview deployments fail to build, production is fine
+
+The home page, `/kapcsolat` and the listing pages are pre-built, so `next build` itself
+queries the database. A build with no `DATABASE_URL` stops with "DATABASE_URL is not set"
+on purpose. If only previews fail, the variables are ticked for Production but not
+Preview: open each of `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and
+`SUPABASE_BUCKET` under **Settings → Environment Variables**, tick **Preview**, save,
+then redeploy the preview. Previews then use the live database, so anything saved in a
+preview's admin changes the real site.
+
 After changing any environment variable in Vercel you must trigger a new deployment.
 Existing ones keep the values they were built with.
 
