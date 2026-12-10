@@ -1,11 +1,28 @@
-import { desc } from "drizzle-orm";
-import { db, leads } from "@/lib/db";
+import { desc, eq } from "drizzle-orm";
+import { db, leads, listings } from "@/lib/db";
 import { emailConfigured } from "@/lib/notify";
 import { LeadRow } from "@/components/admin/lead-row";
 
 export default async function LeadsPage() {
-  const rows = await db.select().from(leads).orderBy(desc(leads.createdAt)).limit(200);
-  const pending = rows.filter((r) => !r.handled).length;
+  // The listing is joined in so each enquiry links to the exact ad. Titles repeat across
+  // listings, so the stored title alone can't tell the owner which one was meant.
+  const rows = await db
+    .select({
+      lead: leads,
+      listing: {
+        id: listings.id,
+        title: listings.title,
+        slug: listings.slug,
+        kind: listings.kind,
+        status: listings.status,
+        priceHuf: listings.priceHuf,
+      },
+    })
+    .from(leads)
+    .leftJoin(listings, eq(listings.id, leads.listingId))
+    .orderBy(desc(leads.createdAt))
+    .limit(200);
+  const pending = rows.filter((r) => !r.lead.handled).length;
 
   return (
     <div>
@@ -20,8 +37,12 @@ export default async function LeadsPage() {
         </p>
       ) : (
         <ul className="mt-6 divide-y divide-rule-soft border-y border-rule-soft">
-          {rows.map((lead) => (
-            <LeadRow key={lead.id} lead={{ ...lead, createdAt: lead.createdAt.toISOString() }} />
+          {rows.map(({ lead, listing }) => (
+            <LeadRow
+              key={lead.id}
+              lead={{ ...lead, createdAt: lead.createdAt.toISOString() }}
+              listing={listing}
+            />
           ))}
         </ul>
       )}

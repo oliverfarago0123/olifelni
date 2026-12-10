@@ -125,6 +125,9 @@ Amikor valaki kitölti az űrlapot az oldalon, az üzenet az **Érdeklődések**
 A fül mellett piros számban látod, hányra nem válaszoltál még.
 
 A telefonszámra és az e-mail címre rá lehet kattintani — telefonon rögtön hívja.
+Ha valaki egy hirdetésnél írt, a név alatt látod a hirdetés címét és árát. A címre kattintva
+új lapon megnyílik pontosan az a hirdetés — akkor is, ha több hirdetésnek ugyanaz a címe.
+A **Szerkesztés** linkkel a hirdetés szerkesztő oldalára jutsz.
 Ha elintézted, nyomd meg az **Elintézve** gombot, hogy eltűnjön a számlálóból.
 
 > Ha be van kapcsolva az e-mail értesítés, minden új üzenetről kapsz levelet is.
